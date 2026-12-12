@@ -26,6 +26,8 @@ npm run dist:win
 
 The executable is written to `artifacts/`. The command can be run on Windows or Linux; cross-building the Windows package from Linux requires internet access to download Electron's Windows runtime.
 
+To download a prebuilt executable, run the **Build Windows executable** workflow from the repository's Actions tab, then download the `Longshot-Windows-x64` artifact from the completed run.
+
 ## Controls
 
 - Drag inside the range to adjust aim.
