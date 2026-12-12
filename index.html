@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111714" />
+    <link rel="icon" href="data:," />
+    <title>Longshot — Field Simulator</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Longshot início"><span class="brand-mark">L</span><span>LONGSHOT<span class="brand-sub">FIELD SIMULATOR</span></span></a>
+        <nav class="tabs" aria-label="Menu principal">
+          <button class="tab active" data-panel="range">Campo de tiro</button>
+          <button class="tab" data-panel="armory">Arsenal</button>
+          <button class="tab" data-panel="workshop">Oficina</button>
+          <button class="tab" data-panel="optics">Ópticas</button>
+        </nav>
+        <div class="wallet"><span class="wallet-icon">◈</span><span id="cash">$ 1.250</span></div>
+      </header>
+
+      <section class="view">
+        <div id="scene" class="scene" aria-label="Campo de tiro tridimensional">
+          <div class="scene-vignette"></div>
+          <div class="scene-topline"><span><i class="live-dot"></i> SESSÃO DE TREINO</span><span id="weather">VENTO 3.2 • NNE</span></div>
+          <div class="scope-overlay" aria-hidden="true">
+            <div class="scope-ring"></div><div class="scope-cross horizontal"></div><div class="scope-cross vertical"></div>
+            <div class="scope-center"></div><div class="scope-readout"><span id="range-label">DIST 420 m</span><span id="zero-label">ZERO 400 m</span></div>
+            <div class="scope-hold" id="hold-display">0.0 / 0.0</div>
+          </div>
+          <div class="scene-bottomline"><span id="rifle-scene">V-90 LONGBOW</span><span id="ammo-scene">MATCH • 6.5</span></div>
+          <div class="mag-notice" id="mag-notice">MAGAZINE <strong id="mag-count">5 / 5</strong></div>
+          <div class="hit-flash" id="hit-flash">IMPACTO CONFIRMADO <span>+100 PTS</span></div>
+          <div class="shot-flash" id="shot-flash"></div>
+          <div class="canvas-hint">ARRASTE PARA MIRAR <span>•</span> CLIQUE / ESPAÇO PARA DISPARAR</div>
+        </div>
+        <aside class="side-panel">
+          <div class="panel-heading"><div><span class="eyebrow">01 / RANGE CONTROL</span><h1>Campo de tiro</h1></div><span class="status-tag">AO VIVO</span></div>
+          <div class="target-card">
+            <div class="target-icon">◎</div><div class="target-copy"><span>ALVO ATIVO</span><strong id="target-name">Silhueta — setor 04</strong><small id="target-distance">420 metros • placa metálica</small></div>
+            <button class="icon-button" id="new-target" aria-label="Novo alvo">↻</button>
+          </div>
+          <label class="ammo-loadout">CARTUCHO COMPATÍVEL<select id="ammo-loadout" aria-label="Selecionar cartucho compatível"></select></label>
+          <div class="control-block">
+            <div class="control-title"><span>ELEVAÇÃO</span><span class="control-value" id="elevation-value">0.0 <small>MRAD</small></span></div>
+            <div class="step-control"><button class="step-button" data-adjust="elevation" data-step="-0.1" aria-label="Diminuir elevação">−</button><input id="elevation" type="range" min="-8" max="8" value="0" step="0.1" /><button class="step-button" data-adjust="elevation" data-step="0.1" aria-label="Aumentar elevação">+</button></div>
+            <div class="scale-labels"><span>−8</span><span>0</span><span>+8</span></div>
+          </div>
+          <div class="control-block">
+            <div class="control-title"><span>DERIVAÇÃO / WIND</span><span class="control-value" id="windage-value">0.0 <small>MRAD</small></span></div>
+            <div class="step-control"><button class="step-button" data-adjust="windage" data-step="-0.1" aria-label="Diminuir deriva">−</button><input id="windage" type="range" min="-8" max="8" value="0" step="0.1" /><button class="step-button" data-adjust="windage" data-step="0.1" aria-label="Aumentar deriva">+</button></div>
+            <div class="scale-labels"><span>ESQ −8</span><span>0</span><span>DIR +8</span></div>
+          </div>
+          <div class="wind-card"><span class="wind-symbol">↗</span><div><span>VENTO NO ALVO</span><strong id="wind-value">3.2 m/s <small>NNE</small></strong></div><span class="wind-gust">RAJADA <b>4.1</b></span></div>
+          <div class="dial-row">
+            <button class="dial-card" id="zero-down"><span>ZERO DA LUNETA</span><strong><span id="zero-distance">400</span><small> m</small></strong><span class="dial-actions">CLIQUE − &nbsp; SHIFT +</span></button>
+            <button class="dial-card" id="zoom-control"><span>AMPLIAÇÃO</span><strong id="zoom-value">8<span>×</span></strong><span class="dial-actions">CLIQUE PARA AJUSTAR</span></button>
+          </div>
+          <div class="action-row"><button class="fire-button" id="fire"><span class="fire-symbol">⊙</span><span>DISPARAR</span><kbd>ESPAÇO</kbd></button><button class="reload-button" id="reload"><span>RECARREGAR</span><kbd>F</kbd></button></div>
+          <div class="range-footer"><span>PRECISÃO ESTIMADA</span><strong id="accuracy">—</strong><span class="key-hint">[ R ] MUNIÇÃO</span></div>
+        </aside>
+      </section>
+
+      <section class="lower-strip">
+        <div class="strip-stat"><span>ARMA EQUIPADA</span><strong id="rifle-name">V-90 Longbow</strong></div>
+        <div class="strip-stat"><span>MUNIÇÃO</span><strong id="ammo-name">Match • 6.5</strong></div>
+        <div class="strip-stat"><span>DISPAROS ACERTADOS</span><strong id="score">00 <small>HITS</small></strong></div>
+        <div class="strip-stat"><span>PONTOS DA SESSÃO</span><strong id="points">000</strong></div>
+        <div class="strip-note">Ajuste a luneta, leia o vento e encontre seu ponto de impacto.</div>
+      </section>
+
+      <section id="content-panel" class="content-panel hidden" aria-live="polite"></section>
+      <footer class="footer"><span>LONGSHOT <span class="footer-divider">/</span> SIMULAÇÃO DE TREINO</span><span>PARÂMETROS E EQUIPAMENTOS FICCIONAIS • FÍSICA DE JOGO</span><span>BUILD 0.1.0</span></footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
