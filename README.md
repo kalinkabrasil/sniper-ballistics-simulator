@@ -15,6 +15,17 @@ npm run dev
 
 Open the local URL printed by Vite in a modern browser.
 
+## Windows desktop build
+
+Build a portable Windows x64 `.exe` (no installer required):
+
+```sh
+npm install
+npm run dist:win
+```
+
+The executable is written to `artifacts/`. The command can be run on Windows or Linux; cross-building the Windows package from Linux requires internet access to download Electron's Windows runtime.
+
 ## Controls
 
 - Drag inside the range to adjust aim.
